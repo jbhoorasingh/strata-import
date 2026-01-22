@@ -49,6 +49,11 @@ def validate_entry(entry: AddressEntry) -> AddressEntry:
     entry.errors.extend(_validate_name(entry.name))
     entry.errors.extend(_validate_address_groups(entry.address_groups))
     entry.errors.extend(_validate_tags(entry.tag_list))
+    
+    # Wildcard addresses cannot be part of address groups
+    if entry.detected_type == AddressType.IP_WILDCARD and entry.address_groups:
+        entry.errors.append("Wildcard addresses cannot be part of address groups.")
+    
     return entry
 
 

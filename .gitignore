@@ -95,3 +95,7 @@ agent.md
 .textual_cache/
 *.tcss.map
 
+
+data/*.json
+data/.encryption_key
+

@@ -45,7 +45,45 @@ value,name,address_group,tags,device_group
 192.168.80.150/32,host1,Servers|Mgmt,prod|critical,Shared
 10.0.0.0/24,corp-network,Internal,corp,Shared
 app.example.com,app-fqdn,Public_FQDNs,public|dns,Shared
+
 ```
+
+## Reconcile Staged Object with Exisiting Objects
+
+```mermaid
+flowchart TD
+    A[Staged Entries] --> B[Reconcile Module]
+    C[Panorama Data] --> B
+    B --> D[Analysis Results]
+    D --> E[Addresses to Create]
+    D --> F[Addresses Already Exist by Name]
+    D --> G[Addresses with Duplicate Values]
+    D --> H[Address Groups to Create/Update]
+    D --> I[Tags to Create]
+```
+## Push to Destination System
+
+```mermaid
+flowchart TD
+    A[User Initiates Push] --> B{Source}
+    B -->|ReconcileScreen| C[Push Button]
+    B -->|Menu Option| D[Push Menu Handler]
+    C --> E[Load Reconciliation Result]
+    D --> F[Run Reconcile First]
+    F --> E
+    E --> G[Get Last Connection Credentials]
+    G --> H[Connect to Panorama]
+    H --> I[Push Tags]
+    I --> J[Push Address Objects]
+    J --> K[Create/Update Address Groups]
+    K --> L[Show Results]
+    
+    I -->|Error| M[Log Error Continue]
+    J -->|Error| M
+    K -->|Error| M
+    M --> N[Report All Errors at End]
+```
+
 
 ## TODO
 
