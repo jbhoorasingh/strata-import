@@ -14,11 +14,26 @@ def _missing_dependency_message(module_name: str) -> str:
 
 
 def main() -> None:
-    if importlib.util.find_spec("textual") is None:
-        print(_missing_dependency_message("textual"), file=sys.stderr)
-        raise SystemExit(1)
-    if importlib.util.find_spec("textual_autocomplete") is None:
-        print(_missing_dependency_message("textual-autocomplete"), file=sys.stderr)
+    # Check for all required dependencies
+    required_modules = [
+        ("textual", "textual"),
+        ("textual_autocomplete", "textual-autocomplete"),
+        ("panos", "pan-os-python"),
+        ("cryptography", "cryptography"),
+    ]
+    
+    missing = []
+    for module_name, package_name in required_modules:
+        if importlib.util.find_spec(module_name) is None:
+            missing.append(package_name)
+    
+    if missing:
+        missing_list = ", ".join(missing)
+        print(
+            f"Missing dependencies: {missing_list}. "
+            "Activate your venv and run: pip install -r requirements.txt",
+            file=sys.stderr,
+        )
         raise SystemExit(1)
 
     from .app import run
