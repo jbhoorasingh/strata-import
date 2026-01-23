@@ -6,12 +6,8 @@ textual>=7.3.0
 # Path autocomplete widget for textual
 textual-autocomplete>=4.0.6
 
-
 # Palo Alto Networks API library
 pan-os-python>=1.12.3
 
 # Cryptography for credential encryption
 cryptography>=46.0.3
-
-setuptools>=80.10.1
-wheel>=0.46.3
